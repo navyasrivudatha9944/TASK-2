@@ -1,0 +1,30 @@
+Sample Starter Code
+Schema
+CREATE TABLE courses (
+id INT PRIMARY KEY,
+name VARCHAR(50)
+CREATE TABLE enrollments (
+student_id INT,
+course_id INT,
+grade INT,
+FOREIGN KEY (student_id) REFERENCES students(id),
+FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+Queries
+--Students in each course
+SELECT s.name, c.name
+FROM enrollments e
+JOIN students s ON e.student id = s.id
+JOIN courses c ON e.course_id = c.id;
+Average grade per course
+SELECT c.name, AVG(e.grade) as avg grade
+FROM enrollments e
+JOIN courses c ONe.course_id = c.id
+GROUP BY c.name;
+Top 3 students
+SELECT s.nane, AVG(e.grade) as avg_grade
+FROM enrollments e
+JOIN students s ON e.student_id = s.id
+GROUP BY s.name
+ORDER BY avg grade DESC
+LIMIT 3;

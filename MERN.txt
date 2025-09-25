@@ -1,0 +1,49 @@
+const express require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const app = express();
+app.use(cors());
+app.use(express.json());
+// Connect MongoDB
+mongoose.connect("your_mongodb_url")
+.then(() => console.log("MongoDB Connected"));
+const Task mongoose.model("Task", new mongoose.Schema({ text: String}));
+// Add new task
+app.post("/add", async (req, res) => {
+const newTask = new Task(req.body);
+await newTask.save();
+res.send(newTask);
+});
+// Get all tasks
+app.get("/tasks", async (req, res) => {
+const tasks await Task.find();
+res.send(tasks);
+});
+app.listen(5000, () => console.log("Server running on port 5000"));
+jx
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+function App() {
+const [tasks, setTasks] useState([]);
+const [text, setText] useState("");
+// Fetch tasks from backend
+useEffect(() => {
+axios.get("http://localhost:5000/tasks").then(res => setTasks (res.data));
+}, []);
+// Add new task
+const addTask = () => {
+if(!text) return alert("Task cannot be empty!");
+axios.post("http://localhost:5000/add", { text })
+.then(res => setTasks([...tasks, res.data]));
+setText(""); // reset input
+}
+};
+return (
+<div>
+<h1>MERN To-Do App</h1>
+<input value=(text) onChange={e => setText(e.target.value)} />
+<button onClick=(addTask)>Add</button>
+<ul>(tasks.map((t) => <li key=(t._id)>(t.text)</li>)}</ul>
+</div>
+);
+export default App;
